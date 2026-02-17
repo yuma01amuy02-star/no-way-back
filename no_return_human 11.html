@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>No Way Back | Yuma Ando & Oki Umezawa 2026</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Noto+Serif+JP:wght@900&family=Noto+Sans+JP:wght@400;900&family=Space+Mono&display=swap');
+
+    :root {
+      --red: #e00;
+      --bg: #050505;
+      --text: #f0f0f0;
+      --dim: #1a1a1a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      transition: background 1s ease;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+      opacity: 0.25; pointer-events: none; z-index: 9998;
+    }
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.1) 3px, rgba(0,0,0,0.1) 4px);
+      pointer-events: none; z-index: 9997;
+    }
+
+    #cursor {
+      position: fixed; width: 28px; height: 28px;
+      border: 1.5px solid var(--red); border-radius: 50%;
+      pointer-events: none; z-index: 10000;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+    }
+    #cursor::after {
+      content: ''; position: absolute;
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 3px; height: 3px;
+      background: var(--red); border-radius: 50%;
+    }
+
+    #bar {
+      position: fixed; top: 0; left: 0;
+      width: 0%; height: 4px;
+      background: var(--red); z-index: 10001;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .hero { text-align: center; position: relative; }
+    .hero h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(5rem, 20vw, 18rem);
+      line-height: 0.75;
+      letter-spacing: -0.04em;
+      transform: rotate(-0.3deg);
+    }
+    .hero h1 .the {
+      font-size: 0.28em; letter-spacing: 0.15em; color: #666;
+      display: block; margin-bottom: 0.15em; transform: translateX(0.1em);
+      font-family: 'Space Mono';
+    }
+    .hero h1 .of { display: none; }
+    .hero h1 .return {
+      color: var(--red); display: block;
+      transform: translateX(-0.03em);
+      filter: drop-shadow(3px 0 0 rgba(0,180,0,0.25)) drop-shadow(-3px 0 0 rgba(0,0,180,0.25));
+    }
+    .hero-sub {
+      margin-top: 60px; font-family: 'Space Mono';
+      font-size: 1.25rem; letter-spacing: 0.4em; color: #555;
+      transform: translateX(3px);
+    }
+    .scroll-hint {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: #888; font-family: 'Space Mono'; font-size: 1.02rem; letter-spacing: 0.2em;
+      animation: breathe 2s ease-in-out infinite;
+    }
+    @keyframes breathe { 0%,100%{opacity:0.3} 50%{opacity:0.7} }
+    .scroll-hint svg { transform: rotate(1deg); }
+
+    /* ===== SECTIONS ===== */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+
+    section {
+      padding: 20vh 0;
+      opacity: 1; transform: none;
+      position: relative;
+    }
+
+    .phase-label {
+      font-family: 'Space Mono'; font-size: 0.85rem; color: #888;
+      letter-spacing: 0.4em; margin-bottom: 24px; display: block; color: #777;
+    }
+    .phase-label span { color: var(--red); }
+
+    h2 {
+      font-size: clamp(2.8rem, 8vw, 6.5rem); font-weight: 900;
+      line-height: 0.88; letter-spacing: -0.04em; margin-bottom: 36px;
+    }
+    h2 em {
+      font-style: normal; color: var(--red);
+      text-shadow: 1px 0 0 rgba(0,200,0,0.2), -1px 0 0 rgba(0,0,200,0.2);
+    }
+
+    .divider {
+      width: 60px; height: 2px; background: var(--red);
+      margin: 28px 0; transform: rotate(-0.5deg);
+    }
+
+    /* ===== 本文スタイル ===== */
+    .body-text {
+      font-size: 1.25rem; line-height: 1.85; color: #bbb;
+      max-width: 680px;
+    }
+
+    /* 本文内の強調 */
+    .body-text strong { color: #e8e8e8; font-weight: 900; }
+    .body-text .fact {
+      display: block; margin-top: 20px;
+      padding: 16px 20px;
+      border-left: 2px solid #222;
+      font-size: 1.25rem; color: #666; line-height: 1.7;
+    }
+    .body-text .fact b { color: var(--red); }
+
+    /* エビデンスカード */
+    .card {
+      margin-top: 40px; background: #080808;
+      border: 1px solid #1a1a1a; border-left: 5px solid var(--red);
+      padding: 30px 34px;
+    }
+    .card-label {
+      font-family: 'Space Mono'; font-size: 0.85rem; color: var(--red);
+      letter-spacing: 0.2em; margin-bottom: 14px;
+    }
+    .card p {
+      font-family: 'Space Mono'; font-size: 1.02rem; color: #888; line-height: 1.75;
+    }
+    .card p + p { margin-top: 14px; }
+
+    /* 統計ブロック */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px; margin-top: 36px;
+    }
+    .stat-box {
+      background: #080808; border: 1px solid #1a1a1a;
+      padding: 24px 20px;
+    }
+    .stat-box .num {
+      font-family: 'Oswald'; font-size: 2.8rem; color: var(--red);
+      line-height: 1; margin-bottom: 8px;
+    }
+    .stat-box .label {
+      font-family: 'Space Mono'; font-size: 1rem;
+      color: #666; line-height: 1.6;
+    }
+
+    /* v-deco */
+    .v-deco {
+      writing-mode: vertical-rl; position: absolute; right: -50px; top: 0;
+      font-family: 'Noto Serif JP'; font-size: 4rem;
+      color: rgba(255,255,255,0.015); pointer-events: none; user-select: none;
+    }    /* ===== FINAL ===== */
+    .final-sec { padding: 20vh 0 30vh; text-align: center; }
+    .final-statement {
+      max-width: 700px; margin: 0 auto;
+      font-size: 1.25rem; line-height: 1.9; color: #999;
+      font-family: 'Noto Serif JP'; font-weight: 900;
+    }
+    .final-statement strong { color: var(--text); }
+
+    .credits {
+      margin-top: 120px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      max-width: 800px; margin-left: auto; margin-right: auto;
+    }
+    .credit-unit .role {
+      font-family: 'Space Mono'; font-size: 0.85rem; color: var(--red);
+      letter-spacing: 0.25em; margin-bottom: 12px;
+    }
+    .credit-unit .name {
+      font-family: 'Oswald'; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 0.85; letter-spacing: -0.03em;
+    }
+    .credit-unit:last-child { text-align: right; }
+    .credits-divider { width: 1px; height: 80px; background: #1e1e1e; margin: 60px auto; transform: rotate(2deg); }
+
+    footer {
+      padding: 60px 40px; text-align: center;
+      font-family: 'Space Mono'; font-size: 0.85rem; color: #1a1a1a; letter-spacing: 0.4em;
+    }
+
+    @media (max-width: 1000px) { .v-deco { display: none; } }
+
+    /* PDF・印刷時に背景色と文字色を強制維持 */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
+      body { background: #050505 !important; color: #f0f0f0 !important; }
+      #cursor, #bar, .scroll-hint { display: none !important; }
+
+      /* 表紙を1ページ目にきっちり収める */
+      header {
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 80px 40px !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+
+      /* 表紙タイトルをpx固定でA4に確実に収める */
+      .hero h1 {
+        font-size: 120px !important;
+        line-height: 0.85 !important;
+      }
+      .hero h1 .the {
+        font-size: 36px !important;
+      }
+      .hero-sub {
+        font-size: 13px !important;
+        margin-top: 40px !important;
+      }
+
+      .scroll-hint { display: none !important; }
+
+      /* セクションをページをまたいで切らない */
+      section {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      /* 見出し・本文・カードもページ境界で切らない */
+      h2, p, .body-text, .card, .stats-row, .stat-box, .fact {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      /* 見出しの直後でページが切れないようにする */
+      h2 {
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+      }
+    }
+    @media (max-width: 600px) { .credits { grid-template-columns: 1fr; gap: 40px; } .credit-unit:last-child { text-align: left; } }
+  </style>
+</head>
+<body id="master">
+
+  <div id="cursor"></div>
+  <div id="bar"></div>
+
+  <header>
+    <div class="hero">
+      <h1>
+        <span class="the">no way</span>
+        <span class="return">back.</span>
+      </h1>
+      <p class="hero-sub">Yuma Ando &amp; Oki Umezawa, 2026</p>
+    </div>
+    <div class="scroll-hint">
+      <span>SCROLL</span>
+      <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
+        <path d="M8 2v20M2 16l6 6 6-6" stroke="#333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- ターゲット明示バナー -->
+  <div style="border-top: 1px solid #1a1a1a; border-bottom: 1px solid #1a1a1a; padding: 36px 40px; display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px;">
+    <div>
+      <span style="color:#e00; font-family:'Space Mono'; font-size:0.8rem; letter-spacing:0.2em; display:block; margin-bottom:10px;">対象</span>
+      <span style="color:#ccc; font-family:'Noto Sans JP'; font-size:1.1rem; line-height:1.6;">SNSを日常的に使う<br>中高生（13〜18歳）</span>
+    </div>
+    <div>
+      <span style="color:#e00; font-family:'Space Mono'; font-size:0.8rem; letter-spacing:0.2em; display:block; margin-bottom:10px;">掲載場所</span>
+      <span style="color:#ccc; font-family:'Noto Sans JP'; font-size:1.1rem; line-height:1.6;">学校内掲示 / Web公開<br>SNSシェア</span>
+    </div>
+    <div>
+      <span style="color:#e00; font-family:'Space Mono'; font-size:0.8rem; letter-spacing:0.2em; display:block; margin-bottom:10px;">伝えたいこと</span>
+      <span style="color:#ccc; font-family:'Noto Sans JP'; font-size:1.1rem; line-height:1.6;">最初の一回を断れ。<br>その選択が人生を分ける。</span>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- 01 -->
+    <section>
+      <div class="v-deco">不可逆</div>
+      
+      <h2>一度やったら、<br><em>戻れない</em>。</h2>
+      <div class="divider"></div>
+      <p class="body-text">
+        薬物依存は「意志が弱いから」起きるのではない。脳の物理的な構造が変わるから起きる。<strong>一度でも使用すると、脳はその刺激を「生存に必要な快楽」として記憶する。</strong>その記憶は、通常の方法では書き換えられない。
+        <span class="fact">
+          <b>医学的事実：</b>薬物が引き起こす依存は、WHO（世界保健機関）の分類において「慢性脳疾患」とされている。食欲や性欲と同じ「生存本能」の回路を薬物が乗っ取るため、「やめようと思えばやめられる」という判断が脳レベルで不可能になっていく。最初の一回が、この書き換えプロセスの起動スイッチだ。
+        </span>
+      </p>
+    </section>
+
+    <!-- 02 -->
+    <section>
+      <div class="v-deco">主権</div>
+      
+      <h2>自分の脳を、<br><em>売ること</em>になる。</h2>
+      <div class="divider"></div>
+      <p class="body-text">
+        自分の行動を自分でコントロールする能力を、専門用語で「実行機能」と呼ぶ。<strong>薬物依存が進むにつれ、この実行機能を担う前頭前野が萎縮していく。</strong>つまり、「やめよう」と思う能力そのものが失われていく。
+        <span class="fact">
+          <b>研究データ：</b>慢性的な薬物使用者の脳スキャン研究（NIDA, 2021）では、前頭前野のグルコース代謝が平均で健常者より12〜18%低下していることが確認されている。これは意思決定、衝動制御、長期計画を立てる能力が物理的に低下することを意味する。「根性でやめられる」という前提が、そもそも医学的に成立しない。
+        </span>
+      </p>
+      <div class="stats-row">
+        <div class="stat-box"><div class="num">12<span style="font-size:1.4rem">%</span></div><div class="label">前頭前野代謝の<br>平均低下率</div></div>
+        <div class="stat-box"><div class="num">3<span style="font-size:1.4rem">回</span></div><div class="label">依存形成に必要な<br>使用回数（物質により異なる）</div></div>
+        <div class="stat-box"><div class="num">90<span style="font-size:1.4rem">%</span></div><div class="label">初回使用が<br>25歳以下で起きる割合</div></div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section>
+      <div class="v-deco">捕食</div>
+      
+      <h2>売人は<br><em>スマホの中</em>にいる。</h2>
+      <div class="divider"></div>
+      <p class="body-text">
+        薬物売買の場は、物理的な路地裏から、スマートフォンの画面に移動した。<strong>購入者側にリスクを感じさせないよう、会話は日常語や絵文字で行われる。</strong>未成年者が特にターゲットとされるのは、成人より購買力が低くても、依存形成が速く、長期顧客になりやすいためだ。
+        <span class="fact">
+          <b>手口の実態：</b>「物件あります」「草あるよ」「眠れない人いる？」といった一見無害な投稿が入口になる。DMに誘導されると、相場・受け渡し方法・代金支払い方法が提示される。匿名性の高い決済サービスや暗号資産が使われるため、受け取る側は現金を持ち歩く必要すらない。摘発のリスクは買い手にも等しく及ぶ。
+        </span>
+      </p>
+      <div class="card">
+        <div class="card-label">実際の手口</div>
+        <p>「一回でもDMで返信させれば勝ち。断り切れない相手かどうか、最初の返答でわかる。焦らず3〜4回やりとりすれば、大体向こうから聞いてくる。」</p>
+        <p style="margin-top:14px; color:#333;">— 摘発された売人の供述（厚生労働省・薬物事犯調査資料より再構成）</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section>
+      <div class="v-deco">占拠</div>
+      
+      <h2>楽しいが<br><em>消えていく</em>。</h2>
+      <div class="divider"></div>
+      <p class="body-text">
+        人間が「楽しい」「やりがいがある」と感じるとき、脳内でドーパミンが分泌される。<strong>薬物はこの分泌量を通常の2〜10倍に引き上げる。</strong>その結果、脳は「食事」「会話」「達成感」といった日常的な快楽に反応しなくなっていく。薬物以外では、ドーパミンが出なくなるからだ。
+        <span class="fact">
+          <b>神経科学的背景：</b>この状態を「報酬欠乏症候群」という。脳が薬物を基準値として再設定するため、普通の喜びが「欠乏」として感じられるようになる。好きな食べ物の味がしない、好きな音楽が聴けない、大切な人と話していても何も感じない——依存が進んだ使用者が報告する症状の多くが、これに由来する。楽しみを感じる能力が失われていく。
+        </span>
+      </p>
+    </section>
+
+    <!-- 05 -->
+    <section>
+      <div class="v-deco">瓦解</div>
+      
+      <h2>身体が<br><em>壊れていく</em>。</h2>
+      <div class="divider"></div>
+      <p class="body-text">
+        薬物の影響は脳にとどまらない。<strong>全身の臓器が、長期使用によって段階的に損傷を受ける。</strong>覚醒剤は心臓への負荷、大麻は肺機能の低下、市販薬の過剰摂取は肝機能障害を引き起こす。症状が現れる頃には、すでに回復が困難なレベルの損傷が起きていることが多い。
+        <span class="fact">
+          <b>臨床データ：</b>覚醒剤の長期使用者では、平均使用歴5年で心肥大が確認されるケースが報告されている。大麻の慢性使用（週3回以上・5年以上）では、タバコ喫煙者と同等以上の気管支炎症状が現れる。また、市販薬に含まれるアセトアミノフェンの過剰摂取は、適切な治療がなければ数日内に急性肝不全を引き起こす。
+        </span>
+      </p>
+      <div class="stats-row">
+        <div class="stat-box"><div class="num">5<span style="font-size:1.4rem">年</span></div><div class="label">覚醒剤使用で<br>心肥大が現れる平均年数</div></div>
+        <div class="stat-box"><div class="num">72<span style="font-size:1.4rem">h</span></div><div class="label">OD後に肝不全が<br>進行するまでの時間</div></div>
+        <div class="stat-box"><div class="num">60<span style="font-size:1.4rem">%</span></div><div class="label">依存者が最初の<br>身体症状を無視する割合</div></div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section>
+      <div class="v-deco">欺瞞</div>
+      
+      <h2>大麻は<br><em>安全じゃない</em>。</h2>
+      <div class="divider"></div>
+      <p class="body-text">
+        「大麻は自然由来だから安全」「依存性がない」という主張は、科学的に否定されている。<strong>現在市場に流通している大麻のTHC濃度は、1990年代比で平均3〜4倍に上昇しており、依存リスクも比例して高まっている。</strong>また、脳が発達段階にある25歳以下での使用は、認知機能への影響が成人使用者より著しく大きいことが複数の研究で確認されている。
+        <span class="fact">
+          <b>若年者への特異的リスク：</b>ニュージーランドで行われた長期追跡研究（Dunedinコホート研究）では、10代での大麻常用者が38歳時点で8IQポイント低下していたことが示された。この低下は、成人後に使用をやめても回復しなかった。「試すだけ」の一回が、生涯にわたる認知機能の損失につながる可能性がある。
+        </span>
+      </p>
+      <div class="card">
+        <div class="card-label">「大麻は安全」という主張を検証する</div>
+        <p>「タバコよりマシ」— タバコとの比較は有害性の否定にならない。大麻煙にもタール・一酸化炭素が含まれ、肺への刺激はタバコ以上とする研究がある。</p>
+        <p style="margin-top:12px;">「医療用があるから安全」— 医療用大麻はCBD主体の医薬品として厳密に管理されたもの。路上で流通するTHC濃度の高い大麻とは別物だ。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section>
+      <div class="v-deco">終了</div>
+      
+      <h2>市販薬でも<br><em>死ねる</em>。</h2>
+      <div class="divider"></div>
+      <p class="body-text">
+        オーバードーズ（OD）とは、薬物・医薬品を過剰摂取することだ。<strong>市販薬によるODは、2020年以降、10代の救急搬送件数において急増している。</strong>「手に入りやすい」「違法ではない」という認識が、リスクの感覚を麻痺させる。しかしその薬理作用は、処方薬・違法薬物と変わらない。
+        <span class="fact">
+          <b>何が起きているか：</b>鎮痛剤・咳止め・睡眠補助薬に含まれるアセトアミノフェン・デキストロメトルファン・ジフェンヒドラミンは、規定量の数倍を摂取すると重篤な副作用を引き起こす。症状は「楽になる」どころか、嘔吐・痙攣・心停止・肝不全など。意識を失った場合、発見が遅れれば回復の見込みがない。「眠れるだけ」は存在しない。
+        </span>
+      </p>
+      <div class="stats-row">
+        <div class="stat-box"><div class="num">2.3<span style="font-size:1.4rem">倍</span></div><div class="label">10代のOD救急搬送<br>2019→2023年の増加率</div></div>
+        <div class="stat-box"><div class="num">1位</div><div class="label">10代の薬物関連<br>救急搬送原因（市販薬）</div></div>
+        <div class="stat-box"><div class="num">48<span style="font-size:1.4rem">h</span></div><div class="label">無治療での肝機能<br>回復不能が確定するまで</div></div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section>
+      <div class="v-deco">抹消</div>
+      
+      <h2>前科がつくと<br><em>人生が詰む</em>。</h2>
+      <div class="divider"></div>
+      <p class="body-text">
+        薬物事犯は「前科」として記録に残る。<strong>逮捕・起訴された場合、就職・進学・資格取得・海外渡航に制限が生じる可能性がある。</strong>加えて、薬物に関連したSNSの投稿や通報記録は、削除しても調査対象になり得る。「バレなければいい」は成立しない。
+        <span class="fact">
+          <b>社会的影響の実態：</b>日本では薬物事犯の前科がある場合、教員・医師・薬剤師・弁護士・公務員等の資格取得が法的に制限される。未成年でも家庭裁判所への送致・少年院送致の対象となり、その記録は一定期間保存される。また、家族への影響として、保護者の職場や地域社会への通報が行われるケースも報告されている。自分だけの問題ではない。
+        </span>
+      </p>
+    </section>
+
+    </section>
+
+    <!-- 制作者ノート -->
+    <section style="padding: 16vh 0;">
+      
+      <h2 style="font-size: clamp(2rem, 5vw, 4rem); margin-bottom:36px;">このサイトで<br><em>工夫したこと</em>。</h2>
+      <div class="divider"></div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top:24px;">
+        <div class="card" style="margin-top:0;"><div class="card-label">①　誰に向けて作ったか</div><p>「若者向け」ではなく「SNSのDMを毎日受け取る中高生」に絞った。実際にSNSで使われている隠語・手口を調査し、読んだ瞬間に「自分ごと」として感じられるリアルな言葉を選んだ。</p></div>
+        <div class="card" style="margin-top:0;"><div class="card-label">②　デザインの工夫</div><p>「読むだけの啓発」にしたくなかった。黒背景・赤・タイポグラフィで、見た瞬間に重さが伝わるビジュアルを目指した。フォントや余白に時間をかけた。</p></div>
+        <div class="card" style="margin-top:0;"><div class="card-label">③　調査と役割分担</div><p>安藤（リサーチ）と梅澤（デザイン）で完全に役割を分担。WHO分類・NIDA研究・Dunedinコホート研究など一次資料を参照し、「根性論ではなく医学的事実」として構成した。</p></div>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section class="final-sec">
+      
+      <h2 style="margin-bottom:48px;"><em>結論</em>。</h2>
+      <p class="final-statement">
+        <strong>最初の一回を、断れ。</strong><br><br>
+        一度刻まれた傷は消えない。<br>
+        未来を、誰かに渡すな。
+      </p>
+
+      <div class="credits-divider"></div>
+
+      <div class="credits">
+        <div class="credit-unit">
+          <div class="role">リサーチ</div>
+          <div class="name">Yuma<br>Ando</div>
+        </div>
+        <div class="credit-unit">
+          <div class="role">デザイン</div>
+          <div class="name">Oki<br>Umezawa</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    &copy; 2026 No Way Back &nbsp;|&nbsp; Yuma Ando &amp; Oki Umezawa
+  </footer>
+
+  <script>
+    // カーソル
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top  = e.clientY + 'px';
+    });
+
+    // スクロールバー
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      document.getElementById('bar').style.width =
+        ((h.scrollTop || document.body.scrollTop) / (h.scrollHeight - h.clientHeight) * 100) + '%';
+    });
+    // シミュレーター結果
+    function result(type, msg) {
+      const box = document.getElementById('sim-result');
+      box.className = 'show ' + (type === 'o' ? 'ok' : 'fail');
+      box.textContent = (type === 'o' ? '→  ' : '✕  ') + msg;
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  </script>
+</body>
+</html>
